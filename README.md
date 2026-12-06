@@ -15,24 +15,19 @@ Go to project directory:
 
 cd <project-folder>
 
-Install dependencies:
+
+## Installation
 
 npm install
 
-Install Playwright browsers:
-
-npx playwright install
-
 ## Run Tests
 
-Run all tests:
+npx playwright test
 
-npm test
+## Run in Headed Mode
 
-Run tests in headed mode:
+npx playwright test --headed
 
-npm run test:headed
+## Generate Report
 
-Open HTML report:
-
-npm run report
+npx playwright show-report

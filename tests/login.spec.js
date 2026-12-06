@@ -17,14 +17,14 @@ test("LoginTest",async function({page}){
     await page.getByRole('button', { name: 'Login' }).click(); 
     
     // 6. Verify dashboard page is opened 
-    await expect(page).toHaveURL(/dashboard/); 
     
-    // Optional: Verify dashboard is visible 
-    await expect(page.getByRole('button', { name: 'Add Widgets' })
-).toBeVisible({
+    await expect(page).toHaveURL(/dashboard/); 
+    console.log("verify dashboard page open");
+
+await expect(page.locator('#dashboard')).toBeVisible({
     timeout:30000
 });
-})
+
 
 // test("Add quote",async function({page}){
 //     expect(2).toBe(3)
@@ -32,4 +32,4 @@ test("LoginTest",async function({page}){
 
 // test("Edit quote",async function({page}){
 //     expect(3).toBe(3)
-// })
+})
