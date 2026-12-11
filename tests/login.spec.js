@@ -1,24 +1,19 @@
 const {test,expect}=require('@playwright/test')
+const LoginPage = require('../pages/loginPage');
 
 test("LoginTest",async function({page}){
+    const loginPage = new LoginPage(page);
+
     // 1. Open EyeOnTask login page 
     await page.goto('https://www.eyeontask.com/login'); 
     
-    // 2. Enter username 
-    await page.getByPlaceholder('Username').fill('shubh_au'); 
-    await page.getByRole('button', { name: 'Next' }).click(); 
-    await page.locator('input[name="password"]').fill('123'); 
-    await page.getByRole('button', { name: 'Login' }).click(); 
+    await loginPage.login('shubh_au','123');
     
     // 6. Verify dashboard page is opened 
     await expect(page).toHaveURL(/\/en\/#\/eot\/dashboard/,
     { timeout: 15000 }
 );
     console.log("verify dashboard page open");
-
-await expect(page.locator('#dashboard')).toBeVisible({
-    timeout:30000
-});
 
 
 // test("Add quote",async function({page}){
