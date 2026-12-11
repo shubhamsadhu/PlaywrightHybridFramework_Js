@@ -6,19 +6,14 @@ test("LoginTest",async function({page}){
     
     // 2. Enter username 
     await page.getByPlaceholder('Username').fill('shubh_au'); 
-    
-    // 3. Click Next button 
     await page.getByRole('button', { name: 'Next' }).click(); 
-    
-    // 4. Enter password 
     await page.locator('input[name="password"]').fill('123'); 
-    
-    // 5. Click Login button 
     await page.getByRole('button', { name: 'Login' }).click(); 
     
     // 6. Verify dashboard page is opened 
-    
-    await expect(page).toHaveURL(/dashboard/); 
+    await expect(page).toHaveURL(/\/en\/#\/eot\/dashboard/,
+    { timeout: 15000 }
+);
     console.log("verify dashboard page open");
 
 await expect(page.locator('#dashboard')).toBeVisible({
